@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aesthetic Personal Dashboard</title>
+  
+  <!-- PWA Settings -->
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-aurora">
+  <div class="background-overlay"></div>
+  
+  <div class="dashboard-wrapper">
+    <!-- Top Bar: Quick Status / Time & Theme Selector -->
+    <header class="dashboard-header">
+      <div class="logo">
+        <span>WAO DASHBOARD</span>
+      </div>
+      <div class="theme-controls">
+        <button class="theme-btn active" data-theme="aurora" title="Aurora Dream">
+          <span class="theme-dot aurora-dot"></span>
+        </button>
+        <button class="theme-btn" data-theme="sunset" title="Sunset Glow">
+          <span class="theme-dot sunset-dot"></span>
+        </button>
+        <button class="theme-btn" data-theme="ocean" title="Deep Ocean">
+          <span class="theme-dot ocean-dot"></span>
+        </button>
+        <button class="theme-btn" data-theme="cyberpunk" title="Cyberpunk Neon">
+          <span class="theme-dot cyberpunk-dot"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="dashboard-grid">
+      
+      <!-- Time & Greeting Column (Hero Area) -->
+      <section class="grid-span-2 widget clock-widget glass-panel">
+        <div class="clock-content">
+          <div id="clock-time">00:00:00</div>
+          <div id="clock-date">2026年6月1日 月曜日</div>
+          <div id="clock-greeting">こんにちは、素晴らしい一日を！</div>
+        </div>
+      </section>
+
+      <!-- Weather & Info Widget -->
+      <section class="widget weather-widget glass-panel">
+        <div class="widget-header">
+          <h3>今日の天気</h3>
+          <span class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19A3.5 3.5 0 0 0 21 15.5c0-2.79-2.54-4.5-5-4.5-.47 0-.89.09-1.25.26a5 5 0 0 0-9.75 1.74A4.5 4.5 0 0 0 1 17.5 3.5 3.5 0 0 0 4.5 21h13Z"/></svg>
+          </span>
+        </div>
+        <div class="weather-content">
+          <div class="weather-temp-container">
+            <span id="weather-temp">24°C</span>
+            <span id="weather-icon-dynamic">
+              <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="weather-svg"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </span>
+          </div>
+          <div id="weather-desc">快晴</div>
+          <div class="weather-details">
+            <div class="detail-item">
+              <span class="detail-label">降水確率</span>
+              <strong id="weather-precip" class="detail-value">10%</strong>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">湿度</span>
+              <strong id="weather-humidity" class="detail-value">55%</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ToDo List Widget -->
+      <section class="widget todo-widget glass-panel">
+        <div class="widget-header">
+          <h3>タスクリスト</h3>
+          <span class="todo-progress-text" id="todo-progress">0/0 完了</span>
+        </div>
+        <div class="todo-progress-bar-container">
+          <div class="todo-progress-bar" id="todo-progress-bar" style="width: 0%"></div>
+        </div>
+        <div class="todo-list-container">
+          <ul id="todo-list" class="scrollable-list">
+            <!-- Dynamic elements will be inserted here -->
+          </ul>
+        </div>
+        <form id="todo-form" class="todo-input-form">
+          <input type="text" id="todo-input" placeholder="新しいタスクを追加..." required autocomplete="off">
+          <button type="submit" class="todo-add-btn" aria-label="追加">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          </button>
+        </form>
+      </section>
+
+      <!-- Notepad / Memo Widget -->
+      <section class="widget memo-widget glass-panel" id="memo-widget-card">
+        <div class="widget-header">
+          <h3>メモ帳</h3>
+          <div class="memo-controls">
+            <button class="memo-color-btn active" data-color="default" style="background-color: rgba(255,255,255,0.1); border: 1px solid var(--border-color);" title="デフォルト"></button>
+            <button class="memo-color-btn" data-color="yellow" style="background-color: rgba(253, 224, 71, 0.15); border: 1px solid rgba(253, 224, 71, 0.4);" title="イエロー"></button>
+            <button class="memo-color-btn" data-color="blue" style="background-color: rgba(96, 165, 250, 0.15); border: 1px solid rgba(96, 165, 250, 0.4);" title="ブルー"></button>
+            <button class="memo-color-btn" data-color="purple" style="background-color: rgba(192, 132, 252, 0.15); border: 1px solid rgba(192, 132, 252, 0.4);" title="パープル"></button>
+          </div>
+        </div>
+        <div class="memo-container">
+          <textarea id="memo-textarea" placeholder="ここに自由にメモを入力してください。自動保存されます..."></textarea>
+        </div>
+        <div class="memo-footer">
+          <span id="memo-char-count">0 文字</span>
+          <span id="memo-save-status">自動保存されました</span>
+        </div>
+      </section>
+
+      <!-- Quick Links Widget -->
+      <section class="widget links-widget glass-panel">
+        <div class="widget-header">
+          <h3>クイックリンク</h3>
+          <button id="add-link-btn" class="icon-btn-small" title="リンクを追加">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          </button>
+        </div>
+        <div class="links-container">
+          <div id="links-grid" class="links-grid">
+            <!-- Dynamic links will be inserted here -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Modal for adding links -->
+    <div id="link-modal" class="modal-overlay hidden">
+      <div class="modal-content glass-panel">
+        <h4>新しいリンクを追加</h4>
+        <form id="link-form">
+          <div class="form-group">
+            <label for="link-title">タイトル</label>
+            <input type="text" id="link-title" placeholder="例: Google" required autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="link-url">URL</label>
+            <input type="url" id="link-url" placeholder="例: https://google.com" required autocomplete="off">
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="modal-cancel-btn" class="btn btn-secondary">キャンセル</button>
+            <button type="submit" class="btn btn-primary">追加</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="dashboard-footer-bar">
+      <p>&copy; 2026 WAO Dashboard. Created with Antigravity.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
